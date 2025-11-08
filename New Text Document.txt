@@ -1,0 +1,305 @@
+import { Link } from 'react-router-dom';
+import {useState, useCallback} from 'react';
+import {TextField,IndexTable,TextStyle,Card,Filters,Select,useIndexResourceState,Button,Icon,ButtonGroup,Badge,InlineError} from '@shopify/polaris';
+import {EditMajor, DeleteMajor} from '@shopify/polaris-icons';
+import PaginationExample from './Pagination';
+import SectionedActionListExample from './ShortBy';
+import ActionListWithHelpTextExample from './SearchByFilters';
+import ActionListWithDestructiveItemExample from './CustomizeColumn';
+
+
+  
+  export default function IndexTableWithAllElementsExample() {
+
+    const [idChecked, setidChecked] = useState(true);
+
+
+    const customers = [
+        {
+            id: '34137',
+            url: 'customers/576341',
+
+            productName: <Link to="/productView"><div style={{display:'flex'}}><img style={{width:'40px',borderRadius:'50px'}} src='https://cdn-icons-png.flaticon.com/512/206/206881.png'></img><span style={{marginLeft:'10px', alignSelf:'center'}}>Zeeshan</span></div></Link>,
+
+            Id: 'SSH_765175852353753_42744779538649',
+            score: '90%',
+            googleStatus:<Badge status="critical">Disapproved</Badge>,
+            errorFromMerchantCenter: <InlineError message="Unclaimed Website" fieldID="myFieldID" />,
+            googleProductCategory: 'clothes',
+            productLink: 'https://www.google.com',
+            imageLink: 'https://www.google.com',
+            condition: 'New',
+            brand: 'Khadi/alibaba',
+            productType: 'Apparel & Accessories',
+            action: <ButtonGroup segmented>
+                      <Button><Icon source={EditMajor} color="base"/></Button>
+                      <Button><Icon source={DeleteMajor} color="base"/></Button>
+                    </ButtonGroup>
+          },
+          {
+            id: '256637',
+            url: 'customers/5342356',
+
+            productName: <Link to="/productView"><div style={{display:'flex'}}><img style={{width:'40px',borderRadius:'50px'}} src='https://cdn-icons-png.flaticon.com/512/206/206881.png'></img><span style={{marginLeft:'10px', alignSelf:'center'}}>Zeeshan</span></div></Link>,
+
+            Id: 'SSH_7651852353753_42744753479538649',
+            score: '90%',
+            googleStatus: <Badge status="success">Approved</Badge>,
+            errorFromMerchantCenter: <InlineError message="Unclaimed Website" fieldID="myFieldID" />,
+            googleProductCategory: 'clothes',
+            productLink: 'https://www.google.com',
+            imageLink: 'https://www.google.com',
+            condition: 'New',
+            brand: 'Khadi/alibaba',
+            productType: 'Apparel & Accessories',
+            action: <ButtonGroup segmented>
+                      <Button><Icon source={EditMajor} color="base"/></Button>
+                      <Button><Icon source={DeleteMajor} color="base"/></Button>
+                    </ButtonGroup>,
+          },
+          {
+            id: '2345567',
+            url: 'customers/253456',
+
+            productName: <Link to="/productView"><div style={{display:'flex'}}><img style={{width:'40px',borderRadius:'50px'}} src='https://cdn-icons-png.flaticon.com/512/206/206881.png'></img><span style={{marginLeft:'10px', alignSelf:'center'}}>Zeeshan</span></div></Link>,
+
+            Id: 'SSH_7651852353753_42744779534538649',
+            score: '90%',
+            googleStatus: <Badge status="warning">Reached Limit</Badge>,
+            errorFromMerchantCenter: <InlineError message="Unclaimed Website" fieldID="myFieldID" />,
+            googleProductCategory: 'clothes',
+            productLink: 'https://www.google.com',
+            imageLink: 'https://www.google.com',
+            condition: 'New',
+            brand: 'Khadi/alibaba',
+            productType: 'Apparel & Accessories',
+            action: <ButtonGroup segmented>
+                      <Button><Icon source={EditMajor} color="base"/></Button>
+                      <Button><Icon source={DeleteMajor} color="base"/></Button>
+                    </ButtonGroup>,
+          },
+          {
+            id: '2345567',
+            url: 'customers/253456',
+
+            productName: <Link to="/productView"><div style={{display:'flex'}}><img style={{width:'40px',borderRadius:'50px'}} src='https://cdn-icons-png.flaticon.com/512/206/206881.png'></img><span style={{marginLeft:'10px', alignSelf:'center'}}>Zeeshan</span></div></Link>,
+
+            Id: 'SSH_7651852353753_42744779534538649',
+            score: '90%',
+            googleStatus: <Badge status="warning">Reached Limit</Badge>,
+            errorFromMerchantCenter: <InlineError message="Unclaimed Website" fieldID="myFieldID" />,
+            googleProductCategory: 'clothes',
+            productLink: 'https://www.google.com',
+            imageLink: 'https://www.google.com',
+            condition: 'New',
+            brand: 'Khadi/alibaba',
+            productType: 'Apparel & Accessories',
+            action: <ButtonGroup segmented>
+                      <Button><Icon source={EditMajor} color="base"/></Button>
+                      <Button><Icon source={DeleteMajor} color="base"/></Button>
+                    </ButtonGroup>,
+          }
+    ];
+    const resourceName = {
+      singular: 'customer',
+      plural: 'customers',
+    };
+    const idChangeHandler = (e)=>{
+      setidChecked(e.target.checked)
+      
+    }
+
+    const [active, setActive] = useState(true);
+
+  const toggleActive = useCallback(() => setActive((active) => !active), []);
+
+    const {selectedResources, allResourcesSelected, handleSelectionChange} =
+      useIndexResourceState(customers);
+    const [taggedWith, setTaggedWith] = useState('VIP');
+    const [queryValue, setQueryValue] = useState(null);
+    const [sortValue, setSortValue] = useState('today');
+  
+    const handleTaggedWithChange = useCallback(
+      (value) => setTaggedWith(value),
+      [],
+    );
+    const handleTaggedWithRemove = useCallback(() => setTaggedWith(null), []);
+    const handleQueryValueRemove = useCallback(() => setQueryValue(null), []);
+    const handleClearAll = useCallback(() => {
+      handleTaggedWithRemove();
+      handleQueryValueRemove();
+    }, [handleQueryValueRemove, handleTaggedWithRemove]);
+    const handleSortChange = useCallback((value) => setSortValue(value), []);
+  
+    const promotedBulkActions = [
+      {
+        content: 'Edit customers',
+        onAction: () => console.log('Todo: implement bulk edit'),
+      },
+    ];
+    const bulkActions = [
+      {
+        content: 'Add tags',
+        onAction: () => console.log('Todo: implement bulk add tags'),
+      },
+      {
+        content: 'Remove tags',
+        onAction: () => console.log('Todo: implement bulk remove tags'),
+      },
+      {
+        content: 'Delete customers',
+        onAction: () => console.log('Todo: implement bulk delete'),
+      },
+    ];
+  
+    const filters = [
+      {
+        key: 'taggedWith',
+        label: 'Tagged with',
+        filter: (
+          <TextField
+            label="Tagged with"
+            value={taggedWith}
+            onChange={handleTaggedWithChange}
+            autoComplete="off"
+            labelHidden
+          />
+        ),
+        shortcut: true,
+      },
+    ];
+  
+    const appliedFilters = !isEmpty(taggedWith)
+      ? [
+          {
+            key: 'taggedWith',
+            label: disambiguateLabel('taggedWith', taggedWith),
+            onRemove: handleTaggedWithRemove,
+          },
+        ]
+      : [];
+  
+    const sortOptions = [
+      {label: 'Today', value: 'today'},
+      {label: 'Yesterday', value: 'yesterday'},
+      {label: 'Last 7 days', value: 'lastWeek'},
+    ];
+  
+    const rowMarkup = customers.map(
+        ({id, Id, productName,score,googleStatus,errorFromMerchantCenter,googleProductCategory,productLink,imageLink,condition,brand,productType,customLable0,customLable1,customLable2,customLable3,customLable4,action}, index) => (
+          <IndexTable.Row
+            id={id}
+            key={id}
+            selected={selectedResources.includes(id)}
+            position={index}
+          >
+               {/*     Table td / columns   */}
+
+            <IndexTable.Cell><TextStyle variation="strong">{productName}</TextStyle></IndexTable.Cell>
+            
+            { idChecked  && <IndexTable.Cell>{Id}</IndexTable.Cell>}
+            <IndexTable.Cell>{score}</IndexTable.Cell>
+            <IndexTable.Cell>{googleStatus}</IndexTable.Cell>
+            <IndexTable.Cell>{errorFromMerchantCenter}</IndexTable.Cell>
+            <IndexTable.Cell>{googleProductCategory}</IndexTable.Cell>
+            <IndexTable.Cell>{productLink}</IndexTable.Cell>
+            <IndexTable.Cell>{imageLink}</IndexTable.Cell>
+            <IndexTable.Cell>{condition}</IndexTable.Cell>
+            <IndexTable.Cell>{brand}</IndexTable.Cell>
+            <IndexTable.Cell>{productType}</IndexTable.Cell>
+            <IndexTable.Cell>{customLable0}</IndexTable.Cell>
+            <IndexTable.Cell>{customLable1}</IndexTable.Cell>
+            <IndexTable.Cell>{customLable2}</IndexTable.Cell>
+            <IndexTable.Cell>{customLable3}</IndexTable.Cell>
+            <IndexTable.Cell>{customLable4}</IndexTable.Cell>
+            <IndexTable.Cell>{action}</IndexTable.Cell>
+          </IndexTable.Row>
+        ),
+      );
+        
+    return (
+      <Card>
+        <div style={{padding: '16px', display: 'flex'}}>
+          <div style={{flex: 1}}>
+            <Filters
+              queryValue={queryValue}
+              filters={filters}
+              onQueryChange={setQueryValue}
+              onQueryClear={handleQueryValueRemove}
+              onClearAll={handleClearAll}
+            />
+          </div>
+          <div style={{paddingLeft: '0.25rem'}}>
+            <Select
+              labelInline
+              label="Sort by"
+              options={sortOptions}
+              value={sortValue}
+              onChange={handleSortChange}
+            />
+          </div>
+            <div style={{display:'flex'}}>
+              <ActionListWithHelpTextExample />
+              <ActionListWithDestructiveItemExample  handler={idChangeHandler}/>
+              <SectionedActionListExample />
+            </div>
+        </div>
+
+                     {/*     Table tBody Headings  */}
+        
+        <IndexTable
+          resourceName={resourceName}
+          itemCount={customers.length}
+          selectedItemsCount={
+            allResourcesSelected ? 'All' : selectedResources.length
+          }
+          onSelectionChange={handleSelectionChange}
+          hasMoreItems
+          bulkActions={bulkActions}
+          promotedBulkActions={promotedBulkActions}
+          lastColumnSticky
+          headings={[
+            {title: 'Product Name'},
+             idChecked && {title: 'Id'},
+            {title: 'Score'},
+            {title: 'Google Status'},
+            {title: 'Error From Merchant Center'},
+            {title: 'Google Product Category'},
+            {title: 'Product Link'},
+            {title: 'Image Link'},
+            {title: 'Condition'},
+            {title: 'Brand'},
+            {title: 'Product Type'},
+            {title: 'Custom Lable 0'},
+            {title: 'Custom Lable 1'},
+            {title: 'Custom Lable 2'},
+            {title: 'Custom Lable 3'},
+            {title: 'Custom Lable 4'},
+            {title: 'Action'},
+          ]}
+        >
+          {rowMarkup}
+        </IndexTable>
+        <div style={{padding:'10px 0px 20px 20px'}}>
+          <PaginationExample />
+        </div>
+      </Card>
+    );
+  
+    function disambiguateLabel(key, value) {
+      switch (key) {
+        case 'taggedWith':
+          return `Tagged with ${value}`;
+        default:
+          return value;
+      }
+    }
+  
+    function isEmpty(value) {
+      if (Array.isArray(value)) {
+        return value.length === 0;
+      } else {
+        return value === '' || value == null;
+      }
+    }
+  }
